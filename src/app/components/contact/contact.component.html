@@ -1,0 +1,115 @@
+<section id="contacto" class="py-24 bg-white">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-brand-50 rounded-3xl shadow-xl overflow-hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-2">
+        
+        <!-- Contact Info -->
+        <div class="bg-brand-500 p-10 lg:p-16 text-white flex flex-col justify-between relative overflow-hidden">
+          <!-- Decorative circle -->
+          <div class="absolute top-0 right-0 -mt-20 -mr-20 w-64 h-64 bg-brand-400 rounded-full opacity-50"></div>
+          
+          <div class="relative z-10">
+            <h3 class="text-3xl font-extrabold mb-6">Hagamos magia juntos</h3>
+            <p class="text-brand-100 mb-10 text-lg">
+              Cuéntanos sobre tu próximo evento y nos pondremos en contacto contigo lo antes posible para darte una cotización personalizada.
+            </p>
+            
+            <div class="space-y-6">
+              <div class="flex items-center">
+                <lucide-icon [img]="PhoneIcon" class="w-6 h-6 mr-4 text-brand-200"></lucide-icon>
+                <span class="text-lg">+1 (555) 123-4567</span>
+              </div>
+              <div class="flex items-center">
+                <lucide-icon [img]="MailIcon" class="w-6 h-6 mr-4 text-brand-200"></lucide-icon>
+                <span class="text-lg">hola&#64;globomagico.com</span>
+              </div>
+              <div class="flex items-center">
+                <lucide-icon [img]="MapPinIcon" class="w-6 h-6 mr-4 text-brand-200"></lucide-icon>
+                <span class="text-lg">Av. Principal 123, Ciudad, País</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="p-10 lg:p-16">
+          <h3 class="text-2xl font-bold text-gray-900 mb-8">Envíanos un mensaje</h3>
+          
+          <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label for="name" class="block text-sm font-medium text-gray-700">Nombre completo</label>
+                <input type="text" id="name" formControlName="name" 
+                       class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 bg-white border p-3"
+                       [ngClass]="{'border-red-500': f['name'].invalid && (f['name'].dirty || f['name'].touched)}">
+                <p *ngIf="f['name'].invalid && (f['name'].dirty || f['name'].touched)" class="mt-1 text-xs text-red-500">
+                  El nombre es requerido (mínimo 3 caracteres).
+                </p>
+              </div>
+              <div>
+                <label for="email" class="block text-sm font-medium text-gray-700">Correo electrónico</label>
+                <input type="email" id="email" formControlName="email" 
+                       class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 bg-white border p-3"
+                       [ngClass]="{'border-red-500': f['email'].invalid && (f['email'].dirty || f['email'].touched)}">
+                <p *ngIf="f['email'].invalid && (f['email'].dirty || f['email'].touched)" class="mt-1 text-xs text-red-500">
+                  Ingresa un correo válido.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label for="phone" class="block text-sm font-medium text-gray-700">Teléfono</label>
+                <input type="tel" id="phone" formControlName="phone" 
+                       class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 bg-white border p-3"
+                       [ngClass]="{'border-red-500': f['phone'].invalid && (f['phone'].dirty || f['phone'].touched)}">
+              </div>
+              <div>
+                <label for="eventType" class="block text-sm font-medium text-gray-700">Tipo de Evento</label>
+                <select id="eventType" formControlName="eventType" 
+                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 bg-white border p-3">
+                  <option value="">Selecciona una opción</option>
+                  <option value="cumpleanos">Cumpleaños</option>
+                  <option value="boda">Boda / Aniversario</option>
+                  <option value="babyshower">Baby Shower</option>
+                  <option value="corporativo">Evento Corporativo</option>
+                  <option value="otro">Otro</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="date" class="block text-sm font-medium text-gray-700">Fecha del Evento</label>
+              <input type="date" id="date" formControlName="date" 
+                     class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 bg-white border p-3">
+            </div>
+
+            <div>
+              <label for="message" class="block text-sm font-medium text-gray-700">Cuéntanos más detalles</label>
+              <textarea id="message" rows="4" formControlName="message" 
+                        class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 bg-white border p-3"
+                        [ngClass]="{'border-red-500': f['message'].invalid && (f['message'].dirty || f['message'].touched)}"></textarea>
+            </div>
+
+            <!-- Success Message -->
+            <div *ngIf="submitSuccess()" class="p-4 bg-green-50 text-green-700 rounded-md border border-green-200">
+              ¡Gracias por contactarnos! Tu mensaje ha sido enviado con éxito. Te responderemos muy pronto.
+            </div>
+
+            <div>
+              <button type="submit" [disabled]="isSubmitting()" 
+                      class="w-full flex justify-center items-center py-3 px-4 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-brand-500 hover:bg-brand-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-500 disabled:opacity-70 disabled:cursor-not-allowed transition-colors">
+                <lucide-icon *ngIf="!isSubmitting()" [img]="SendIcon" class="w-5 h-5 mr-2"></lucide-icon>
+                <svg *ngIf="isSubmitting()" class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                  <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                {{ isSubmitting() ? 'Enviando...' : 'Enviar Mensaje' }}
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
